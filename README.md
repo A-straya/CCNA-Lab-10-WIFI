@@ -39,7 +39,16 @@ This lab ("WIFI 201") builds a small wireless network with **two separate wirele
 
 ## `0x01` — Topology
 
-![Packet Tracer topology](assets/topology.jpeg)
+[![Wireless LAN topology](assets/topology.svg)](assets/topology.svg)
+
+🟢 wireless (dashed) &nbsp;·&nbsp; 🔵 wired backbone &nbsp;·&nbsp; 🟠 access point / router
+
+<details>
+<summary>Original Packet Tracer screenshot</summary>
+
+![Packet Tracer topology screenshot](assets/topology-screenshot.jpeg)
+
+</details>
 
 | Device | Connected to | Link type |
 |---|---|---|
@@ -100,7 +109,8 @@ wifi-201-lab/
 ├── README.md
 ├── assets/
 │   ├── banner.svg
-│   └── topology.jpeg      ← actual Packet Tracer topology screenshot
+│   ├── topology.svg               ← stylized topology diagram
+│   └── topology-screenshot.jpeg   ← original Packet Tracer screenshot
 └── WIFI-201-26-27.pkt      ← Packet Tracer source file
 ```
 
