@@ -1,0 +1,133 @@
+<svg width="1100" height="620" viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#010b0e"/>
+      <stop offset="55%" stop-color="#021a22"/>
+      <stop offset="100%" stop-color="#010b0e"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ffb0"/><stop offset="100%" stop-color="#4dffd1"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00c8ff"/><stop offset="100%" stop-color="#0078d4"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#ff9f1c"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSm" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="fr"><rect width="1100" height="620" rx="16"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#fr)">
+    <rect width="1100" height="620" fill="url(#bg)"/>
+    <g stroke="#0a2e33" stroke-width="1" opacity="0.4">
+      <path d="M0,160 H1100 M0,320 H1100 M0,480 H1100"/>
+      <path d="M275,0 V620 M550,0 V620 M825,0 V620"/>
+    </g>
+    <rect x="6" y="6" width="1088" height="608" rx="14" fill="none" stroke="url(#gBlue)" stroke-width="1.5" opacity="0.6"/>
+
+    <text x="550" y="46" text-anchor="middle" font-family="Courier New, monospace" font-size="19" font-weight="bold" fill="url(#gGreen)" filter="url(#glow)">WIRELESS LAN TOPOLOGY — WIFI 201</text>
+    <text x="550" y="70" text-anchor="middle" font-family="Courier New, monospace" font-size="13" fill="#3f7c82">two wireless cells, bridged on one wired switch · security: WPA2-PSK</text>
+
+    <!-- central switch -->
+    <rect x="470" y="270" width="160" height="60" rx="8" fill="#061417" stroke="url(#gGreen)" stroke-width="2" filter="url(#glowSm)"/>
+    <text x="550" y="296" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="url(#gGreen)">Switch0</text>
+    <text x="550" y="314" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#8ff0cf">Fa0/1 ↔ Fa0/2 backbone</text>
+
+    <!-- wired link: switch -> AP0 -->
+    <line x1="470" y1="300" x2="260" y2="300" stroke="url(#gBlue)" stroke-width="3"/>
+    <circle r="5" fill="url(#gBlue)" filter="url(#glowSm)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M470,300 L260,300"/></circle>
+    <text x="365" y="290" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="url(#gBlue)">wired · Fa0/1</text>
+
+    <!-- wired link: switch -> WRT300N -->
+    <line x1="630" y1="300" x2="840" y2="300" stroke="url(#gBlue)" stroke-width="3"/>
+    <circle r="5" fill="url(#gBlue)" filter="url(#glowSm)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M630,300 L840,300"/></circle>
+    <text x="735" y="290" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="url(#gBlue)">wired · Fa0/2 → port 0/1</text>
+
+    <!-- AccessPoint0 node -->
+    <g transform="translate(180 300)">
+      <rect x="-80" y="-45" width="160" height="90" rx="10" fill="#031419" stroke="url(#gAmber)" stroke-width="2" filter="url(#glowSm)"/>
+      <text y="-15" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="url(#gAmber)">AccessPoint0</text>
+      <text y="3" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#e6c27a">Access Point-PT</text>
+      <text y="19" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#e6c27a">SSID + WPA2-PSK</text>
+      <text y="35" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="url(#gAmber)">passkey: IDOSR2026</text>
+      <!-- wifi arcs -->
+      <path d="M 0 -45 A 30 30 0 0 1 30 -65" fill="none" stroke="url(#gAmber)" stroke-width="4" stroke-linecap="round" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- WRT300N node -->
+    <g transform="translate(920 300)">
+      <rect x="-80" y="-45" width="160" height="90" rx="10" fill="#031419" stroke="url(#gAmber)" stroke-width="2" filter="url(#glowSm)"/>
+      <text y="-15" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="url(#gAmber)">WRT300N</text>
+      <text y="3" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#e6c27a">Wireless Router</text>
+      <text y="19" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="#e6c27a">SSID + WPA2-PSK</text>
+      <text y="35" text-anchor="middle" font-family="Courier New, monospace" font-size="10" fill="url(#gAmber)">passkey: IDOSR2026</text>
+      <path d="M 0 -45 A 30 30 0 0 0 -30 -65" fill="none" stroke="url(#gAmber)" stroke-width="4" stroke-linecap="round" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- wireless dotted links from AP0 to TabletPC0 and Laptop2 -->
+    <line x1="140" y1="265" x2="70" y2="150" stroke="url(#gGreen)" stroke-width="2" stroke-dasharray="4 6">
+      <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="140" y1="335" x2="70" y2="490" stroke="url(#gGreen)" stroke-width="2" stroke-dasharray="4 6">
+      <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- wireless dotted links from WRT300N to Laptop0 and Laptop1 -->
+    <line x1="960" y1="265" x2="1030" y2="150" stroke="url(#gGreen)" stroke-width="2" stroke-dasharray="4 6">
+      <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="960" y1="335" x2="1030" y2="490" stroke="url(#gGreen)" stroke-width="2" stroke-dasharray="4 6">
+      <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.7s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- Tablet PC0 -->
+    <g transform="translate(70 130)">
+      <rect x="-65" y="-35" width="130" height="70" rx="8" fill="#031419" stroke="url(#gGreen)" stroke-width="1.6" filter="url(#glowSm)"/>
+      <text y="-8" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="url(#gGreen)">Tablet PC0</text>
+      <text y="10" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">wireless client</text>
+      <text y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">→ AccessPoint0</text>
+    </g>
+
+    <!-- Laptop2 -->
+    <g transform="translate(70 510)">
+      <rect x="-65" y="-35" width="130" height="70" rx="8" fill="#031419" stroke="url(#gGreen)" stroke-width="1.6" filter="url(#glowSm)"/>
+      <text y="-8" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="url(#gGreen)">Laptop2</text>
+      <text y="10" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">wireless client</text>
+      <text y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">→ AccessPoint0</text>
+    </g>
+
+    <!-- Laptop0 -->
+    <g transform="translate(1030 130)">
+      <rect x="-65" y="-35" width="130" height="70" rx="8" fill="#031419" stroke="url(#gGreen)" stroke-width="1.6" filter="url(#glowSm)"/>
+      <text y="-8" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="url(#gGreen)">Laptop0</text>
+      <text y="10" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">wireless client</text>
+      <text y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">→ WRT300N</text>
+    </g>
+
+    <!-- Laptop1 -->
+    <g transform="translate(1030 510)">
+      <rect x="-65" y="-35" width="130" height="70" rx="8" fill="#031419" stroke="url(#gGreen)" stroke-width="1.6" filter="url(#glowSm)"/>
+      <text y="-8" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="url(#gGreen)">Laptop1</text>
+      <text y="10" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">wireless client</text>
+      <text y="24" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#9eefd4">→ WRT300N</text>
+    </g>
+
+    <!-- legend / status strip -->
+    <rect x="300" y="548" width="500" height="34" rx="17" fill="none" stroke="url(#gGreen)" stroke-width="1.5"/>
+    <text x="550" y="570" text-anchor="middle" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="url(#gGreen)">ALL 4 CLIENTS ASSOCIATED — WPA2-PSK ACTIVE</text>
+
+    <text x="30" y="600" font-family="Courier New, monospace" font-size="11" fill="#2d4d52">🟢 wireless (dashed) · 🔵 wired backbone · 🟠 access point / router</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmMTMzZWJkNy05MjA0LTQwMmItYTU0Zi04OTA3ZTBkZTY1NjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLHZMMoDJ5+occj9BjHZyt8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2NmE0MGVmNS00NDQ5LTQ1OTYtOGI1ZC0xNTc4MTJlNmYwYjZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNorx1cUTJ4nin2lNDPsTAvEwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVoRv/92IUWeistknJYybq4OTxmtGj+IjEFNarK6aVx2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaO+o2KjJBELKV+pd/T9TEEUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP4Vrkg4vSIFLs/zT+aYFpU4H3HbyRbSA1LD1PWbQ3TYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSVwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYxMzNlYmQ3LTkyMDQtNDAyYi1hNTRmLTg5MDdlMGRlNjU2My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFmNThiYzljLWQ5YTMtNGQ3My04ZWMyLWJlYWZkMzM4MDEyOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBWhG//3YhRZ6Ky2ScljJurg5PGa0aP4iMQU1qsrppXHaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggf+b5IvajPvy2Oxd9L+/R1QnfLE+XEa38Ez94TPP0Xr+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg8y31oqYip4J4j0+P2NDNPYQ+L7Gn9mK5dyMan2wG52J0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIeH8CJ3yJUZoqaefMArIYnW54Z7Yc4NZAryqI+vyTuy+jHLSm1u+G1dyiiBENgCkEUVPk8F6tPk7K+NvgAnols=</c2pa:manifest></metadata></svg>
